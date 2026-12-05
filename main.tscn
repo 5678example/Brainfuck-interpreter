@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://dlcwe6cpdkppo"]
+
+[ext_resource type="Script" uid="uid://o88kaswagy5w" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://ctsev7plrvngx" path="res://sun.jpg" id="2_0xm2m"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_0xm2m"]
+device = -1
+keycode = 4194341
+
+[sub_resource type="Shortcut" id="Shortcut_1bvp3"]
+events = [SubResource("InputEventKey_0xm2m")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_1bvp3"]
+device = -1
+keycode = 4194340
+
+[sub_resource type="Shortcut" id="Shortcut_lquwl"]
+events = [SubResource("InputEventKey_1bvp3")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_lquwl"]
+device = -1
+ctrl_pressed = true
+keycode = 82
+
+[sub_resource type="Shortcut" id="Shortcut_272bh"]
+events = [SubResource("InputEventKey_lquwl")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_h2yge"]
+device = -1
+keycode = 4194336
+
+[sub_resource type="Shortcut" id="Shortcut_0xm2m"]
+events = [SubResource("InputEventKey_h2yge")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_272bh"]
+device = -1
+ctrl_pressed = true
+keycode = 48
+
+[sub_resource type="Shortcut" id="Shortcut_5vw27"]
+events = [SubResource("InputEventKey_272bh")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_7mycd"]
+device = -1
+ctrl_pressed = true
+keycode = 83
+
+[sub_resource type="Shortcut" id="Shortcut_kek77"]
+events = [SubResource("InputEventKey_7mycd")]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ig7tw"]
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
+[node name="Main" type="Control" unique_id=559242383]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=775256902]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1673352392]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=3759958]
+layout_mode = 2
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1981044193]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 2
+
+[node name="inputEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/TopBar" unique_id=325095142]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Step" type="Button" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1262663558]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+size_flags_vertical = 0
+shortcut = SubResource("Shortcut_1bvp3")
+text = "Step"
+
+[node name="Start" type="Button" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1900022513]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+size_flags_vertical = 0
+shortcut = SubResource("Shortcut_lquwl")
+text = "Start"
+
+[node name="Reset" type="Button" parent="MarginContainer/VBoxContainer/TopBar" unique_id=4319170]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+size_flags_vertical = 0
+shortcut = SubResource("Shortcut_272bh")
+text = "Reset"
+
+[node name="Run" type="Button" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1370185790]
+custom_minimum_size = Vector2(100, 36)
+layout_mode = 2
+size_flags_vertical = 0
+shortcut = SubResource("Shortcut_0xm2m")
+text = "Run"
+
+[node name="Themebtn" type="TextureButton" parent="MarginContainer/VBoxContainer/TopBar" unique_id=1389759433]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture_normal = ExtResource("2_0xm2m")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="OpenBtn" type="Button" parent="MarginContainer/VBoxContainer/TopBar" unique_id=75835845]
+layout_mode = 2
+shortcut = SubResource("Shortcut_5vw27")
+text = "Open"
+
+[node name="SaveBtn" type="Button" parent="MarginContainer/VBoxContainer/TopBar" unique_id=595821534]
+layout_mode = 2
+shortcut = SubResource("Shortcut_kek77")
+text = "Save"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1243664537]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="MemoryCellsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=369154829]
+layout_mode = 2
+
+[node name="HSplitContainer" type="HSplitContainer" parent="MarginContainer/VBoxContainer" unique_id=2117334602]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CodeEdit" type="CodeEdit" parent="MarginContainer/VBoxContainer/HSplitContainer" unique_id=528549412]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_readonly_color = Color(0.875, 0.875, 0.875, 0.5)
+theme_override_styles/read_only = SubResource("StyleBoxFlat_ig7tw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HSplitContainer" unique_id=1163171913]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LoopStackList" type="ItemList" parent="MarginContainer/VBoxContainer/HSplitContainer/VBoxContainer" unique_id=1274242023]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+
+[node name="OutputText" type="TextEdit" parent="MarginContainer/VBoxContainer/HSplitContainer/VBoxContainer" unique_id=760343975]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_readonly_color = Color(1, 1, 1, 1)
+theme_override_styles/read_only = SubResource("StyleBoxFlat_0xm2m")
+editable = false
+
+[node name="Timer" type="Timer" parent="." unique_id=114474405]
+wait_time = 0.05
