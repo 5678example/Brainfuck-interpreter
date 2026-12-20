@@ -48,6 +48,8 @@ static func update(cells: Array[PanelContainer], memory: PackedByteArray, ptr: i
 	
 	# Сдвигаем окно так, чтобы активный ptr всегда был внутри видимых ячеек
 	var max_start: int = maxi(0, memory.size() - cells.size())
+	
+	@warning_ignore("integer_division")
 	var window_start: int = clampi(ptr - cells.size() / 2, 0, max_start)
 	
 	for i in range(cells.size()):

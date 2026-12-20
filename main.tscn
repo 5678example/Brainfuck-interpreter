@@ -51,6 +51,9 @@ events = [SubResource("InputEventKey_7mycd")]
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ig7tw"]
 bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
 
+[sub_resource type="SystemFont" id="SystemFont_066dc"]
+font_names = PackedStringArray("Consolas", "Monospace")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
 bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
 
@@ -169,6 +172,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_readonly_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_066dc")
 theme_override_styles/read_only = SubResource("StyleBoxFlat_0xm2m")
 editable = false
 
