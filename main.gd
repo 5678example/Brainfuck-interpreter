@@ -62,7 +62,8 @@ func _process(_delta: float) -> void:
 	var executed: int = 0
 	while executed < RUN_STEPS_PER_FRAME:
 		if not vm.step():
-			is_running_instant = false
+			if not vm.waiting_for_input:
+				is_running_instant = false
 			break
 		executed += 1
 	_finish_vm_if_needed()
@@ -70,13 +71,13 @@ func _process(_delta: float) -> void:
 
 
 # управление vm
-
 func _prepare_vm_if_needed() -> void:
 	if vm.code == "":
-		vm.code = code_edit.text
+		vm.code = code_edit.text.replace("\r\n", "\n").replace("\r", "\n")
 		vm.reset()
 		code_edit.editable = false
 		input_edit.editable = false
+		
 
 
 func _finish_vm_if_needed() -> void:
