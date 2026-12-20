@@ -1,4 +1,4 @@
-extends Node
+extends RefCounted
 
 class_name MemoryTape
 
@@ -31,14 +31,13 @@ static func init(container: HBoxContainer) -> Array[PanelContainer]:
 		container.add_child(panel)
 		cells.append(panel)
 	return cells
-	
+
 static func update(cells: Array[PanelContainer], memory: PackedByteArray, ptr: int, dark: bool) -> void:
 	var normal_bg := Color("#262626") if dark else Color("#ffffff")
 	var active_bg := Color("#2563eb")
 	var normal_text := Color("#ffffff") if dark else Color("#111827")
 	var idx_color := Color("#9ca3af") if dark else Color("#6b7280")
 	
-	# Создаём два стиля один раз ДО цикла
 	var normal_style := StyleBoxFlat.new()
 	normal_style.bg_color = normal_bg
 	normal_style.set_corner_radius_all(4)
@@ -47,15 +46,20 @@ static func update(cells: Array[PanelContainer], memory: PackedByteArray, ptr: i
 	active_style.bg_color = active_bg
 	active_style.set_corner_radius_all(4)
 	
+	# Сдвигаем окно так, чтобы активный ptr всегда был внутри видимых ячеек
+	var max_start: int = maxi(0, memory.size() - cells.size())
+	var window_start: int = clampi(ptr - cells.size() / 2, 0, max_start)
+	
 	for i in range(cells.size()):
+		var mem_idx: int = window_start + i
 		var panel := cells[i]
 		var val_label: Label = panel.get_child(0).get_node("ValLabel")
 		var idx_label: Label = panel.get_child(0).get_node("IdxLabel")
-		val_label.text = str(memory[i])
 		
-		# Внутри цикла просто выбираем готовый стиль
-		panel.add_theme_stylebox_override("panel", active_style if i == ptr else normal_style)
+		idx_label.text = "[%d]" % mem_idx
+		val_label.text = str(memory[mem_idx])
 		
-		val_label.add_theme_color_override("font_color", Color.WHITE if i == ptr else normal_text)
-		idx_label.add_theme_color_override("font_color", Color.WHITE if i == ptr else idx_color)
-		
+		var is_active: bool = (mem_idx == ptr)
+		panel.add_theme_stylebox_override("panel", active_style if is_active else normal_style)
+		val_label.add_theme_color_override("font_color", Color.WHITE if is_active else normal_text)
+		idx_label.add_theme_color_override("font_color", Color.WHITE if is_active else idx_color)
