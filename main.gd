@@ -111,7 +111,10 @@ func _on_start_pressed() -> void:
 
 func _on_step_timer_timeout() -> void:
 	if not vm.step():
-		_stop_auto_step()
+		if vm.waiting_for_input:
+			step_timer.stop()
+		else:
+			_stop_auto_step()
 	_finish_vm_if_needed()
 	update_ui()
 
@@ -141,7 +144,6 @@ func _on_reset_pressed() -> void:
 
 
 # ввод
-
 func _on_input_submitted(new_text: String) -> void:
 	if not vm.waiting_for_input or new_text.is_empty():
 		return
@@ -164,7 +166,6 @@ func _on_input_submitted(new_text: String) -> void:
 
 
 # интерфейс и тема
-
 func update_ui() -> void:
 	output_text.text = vm.output
 	if vm.error != "":
