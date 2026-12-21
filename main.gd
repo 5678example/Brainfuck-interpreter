@@ -57,7 +57,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if not is_running_instant:
+	if not is_running_instant or vm.waiting_for_input:
 		return
 	var executed: int = 0
 	while executed < RUN_STEPS_PER_FRAME:
@@ -176,9 +176,10 @@ func update_ui() -> void:
 		loop_stack_list.add_item("Цикл на позиции: " + str(loop_pc))
 
 	if vm.waiting_for_input:
-		input_edit.editable = true
-		input_edit.placeholder_text = "Ожидание ввода... Введите символ и нажмите Enter"
-		input_edit.grab_focus()
+		if not input_edit.editable:
+			input_edit.editable = true
+			input_edit.placeholder_text = "Ожидание ввода... Введите символ и нажмите Enter"
+			input_edit.grab_focus()
 	else:
 		input_edit.editable = false
 		input_edit.placeholder_text = ""
